@@ -56,13 +56,13 @@ describe("Coach Pro trial", () => {
   });
 
   test("only the app itself can start one", async () => {
-    for (const origin of ["https://evil.example", "https://evil.vercel.app", "https://volleyball-notepad.vercel.app", ""]) {
+    for (const origin of ["https://evil.example", "https://evil.vercel.app", "https://soccer-notepad.vercel.app", ""]) {
       assert.equal((await start({}, { origin })).statusCode, 403, origin);
     }
   });
 
   test("sports without the new gate, minors and bad input are refused", async () => {
-    for (const o of [{ sport: "volleyball" }, { adult: false }, { email: "x" }, { name: "" }, { device: "short" }]) {
+    for (const o of [{ sport: "soccer" }, { adult: false }, { email: "x" }, { name: "" }, { device: "short" }]) {
       assert.equal((await start(o)).statusCode, 400, JSON.stringify(o));
     }
   });
