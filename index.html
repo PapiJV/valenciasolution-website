@@ -1423,7 +1423,7 @@ transition: color 0.2s, background 0.2s;
 </section>
 <!-- Jersey scanner (Basketball, Volleyball, Football, Lacrosse, Hockey, Soccer) -->
 
-<!-- Free launch offer: ends Dec 31, 2026 11:59 pm ET or at 1,000 sign-ups (enforced by /api/register) -->
+<!-- Free launch offer: ends Mar 31, 2027 11:59 pm ET or at 1,000 sign-ups (enforced by /api/register) -->
 <section class="free" id="free">
 <div class="free-inner">
 <div>
@@ -1504,7 +1504,7 @@ transition: color 0.2s, background 0.2s;
 </label>
 <p class="form-msg" id="freeErr" role="alert"></p>
 <button type="submit" class="btn btn-primary" id="freeBtn">Claim my free Notepad 🎁</button>
-<p class="free-fine">One free Notepad (individual licence) per coach. Offer ends Dec 31, 2026 at 11:59 pm ET or when 1,000 coaches have registered, whichever comes first. See the <a href="/terms#free-offer">offer terms</a> and our <a href="/privacy">Privacy Policy</a>.</p>
+<p class="free-fine">One free Notepad (individual licence) per coach. Offer ends Mar 31, 2027 at 11:59 pm ET or when 1,000 coaches have registered, whichever comes first. See the <a href="/terms#free-offer">offer terms</a> and our <a href="/privacy">Privacy Policy</a>.</p>
 </form>
 <div class="free-done" id="freeDone" hidden>
 <div class="big" id="freeDoneIcon">🏀</div>
@@ -1773,14 +1773,12 @@ Your browser does not support video playback. <a href="media/valenciasolution-de
 </div>
 <div class="product-info">
 <h3><a href="/baseball-coaching-app" class="product-title-link">Baseball Notepad App</a></h3>
-<p>Diagram plays on a to-scale diamond, animate every throw, hit and run, and track the count, bases, pitch counts and a full batting line per player — live.</p>
+<p>Diagram plays on a to-scale diamond, draw every throw, hit and run, and track the count, bases, pitch counts and a full batting line per player — live.</p>
 <div class="features">
 <span class="feature-tag">Diamond Board</span>
-<span class="feature-tag">Animate</span>
 <span class="feature-tag">Pitch Count</span>
 <span class="feature-tag">Live Stats</span>
 <span class="feature-tag">Roster</span>
-<span class="feature-tag">Video</span>
 </div>
 <a href="#freeCard" class="product-btn btn-baseball" data-claim="baseball" rel="nofollow" aria-label="Claim it free: Baseball Notepad">Claim it free →</a>
 <a href="https://baseball-notepad-demo.vercel.app" target="_blank" rel="noopener" class="product-demo-link" aria-label="or look around the demo first: Baseball Notepad">or look around the demo first</a>
@@ -1798,11 +1796,9 @@ Your browser does not support video playback. <a href="media/valenciasolution-de
 <p>Place stones on a to-scale sheet, draw curl paths and takeouts that count the end, and keep the linescore, hammer and thinking time — plus every player's shooting percentage.</p>
 <div class="features">
 <span class="feature-tag">Sheet Board</span>
-<span class="feature-tag">Animate</span>
 <span class="feature-tag">Linescore</span>
 <span class="feature-tag">Hammer</span>
 <span class="feature-tag">Shot %</span>
-<span class="feature-tag">Video</span>
 </div>
 <a href="#freeCard" class="product-btn btn-curling" data-claim="curling" rel="nofollow" aria-label="Claim it free: Curling Notepad">Claim it free →</a>
 <a href="https://curling-notepad-demo.vercel.app" target="_blank" rel="noopener" class="product-demo-link" aria-label="or look around the demo first: Curling Notepad">or look around the demo first</a>
@@ -2553,7 +2549,7 @@ body: JSON.stringify(data)
 <script>
 /* Free launch offer: countdown, live spots, registration (/api/register). */
 (function () {
-var ENDS_AT = Date.parse('2027-01-01T04:59:59Z'); // Dec 31, 2026 11:59:59 pm ET
+var ENDS_AT = Date.parse('2027-04-01T03:59:59Z'); // Mar 31, 2027 11:59:59 pm ET
 var CAP = 1000;
 var SHOW_COUNT_AT = 10; // keep the live count hidden until this many coaches have claimed a spot
 var APPS = {
@@ -2636,7 +2632,7 @@ if (ms <= 0) {
 ['cdD', 'cdH', 'cdM', 'cdS'].forEach(function (id) { $(id).textContent = '00'; });
 clearInterval(timer);
 if (!$('freeDone').hidden) return;
-closeOffer('This offer has ended', 'The free launch offer closed on Dec 31, 2026. You can still try any Notepad in the free demo, or get the full app below.');
+closeOffer('This offer has ended', 'The free launch offer closed on Mar 31, 2027. You can still try any Notepad in the free demo, or get the full app below.');
 return;
 }
 var s = Math.floor(ms / 1000);
@@ -2695,7 +2691,7 @@ function shareLink() {
 }
 $('freeShare').addEventListener('click', function () {
     var btn = this, url = shareLink(), app = APPS[shareSport];
-    var text = 'I\'m using {app} on the sideline. It\'s free for the first 1,000 coaches until Dec 31, no card needed. Grab yours:'.replace('{app}', app ? app.name : 'Notepad');
+    var text = 'I\'m using {app} on the sideline. It\'s free for the first 1,000 coaches until Mar 31, no card needed. Grab yours:'.replace('{app}', app ? app.name : 'Notepad');
     if (navigator.share) {
         navigator.share({ title: app ? app.name : 'Notepad', text: text, url: url }).catch(function () {});
         return;

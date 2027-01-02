@@ -1228,7 +1228,7 @@ vertical-align: middle;
             </svg>
         </div>
     </section>
-    <!-- Free launch offer: ends Dec 31, 2026 11:59 pm ET or at 1000 sign-ups (enforced by /api/register) -->
+    <!-- Free launch offer: ends Mar 31, 2027 11:59 pm ET or at 1000 sign-ups (enforced by /api/register) -->
     <section class="free" id="free">
         <div class="free-inner">
             <div>
@@ -1310,7 +1310,7 @@ vertical-align: middle;
                     </label>
                     <p class="form-msg" id="freeErr" role="alert"></p>
                     <button type="submit" class="btn btn-primary" id="freeBtn">Obtenir mon Notepad gratuit 🎁</button>
-                    <p class="free-fine">Un Notepad gratuit (licence individuelle) par entraîneur. L’offre prend fin le 31 décembre 2026 à 23 h 59 (HE) ou lorsque 1000 entraîneurs se seront inscrits, selon la première éventualité. Consultez les <a href="/terms#free-offer">conditions de l’offre</a> et notre <a href="/privacy">Politique de confidentialité</a>.</p>
+                    <p class="free-fine">Un Notepad gratuit (licence individuelle) par entraîneur. L’offre prend fin le 31 mars 2027 à 23 h 59 (HE) ou lorsque 1000 entraîneurs se seront inscrits, selon la première éventualité. Consultez les <a href="/terms#free-offer">conditions de l’offre</a> et notre <a href="/privacy">Politique de confidentialité</a>.</p>
                 </form>
 
                 <div class="free-done" id="freeDone" hidden>
@@ -1620,14 +1620,12 @@ vertical-align: middle;
                 </div>
                 <div class="product-info">
                     <h3><a href="/baseball-coaching-app" class="product-title-link">Baseball Notepad</a></h3>
-                    <p>Dessinez des jeux sur un losange à l’échelle, animez chaque lancer, frappe et course, et suivez le compte, les buts, le nombre de lancers et la fiche au bâton complète de chaque joueur — en direct.</p>
+                    <p>Dessinez des jeux sur un losange à l’échelle, tracez chaque lancer, frappe et course, et suivez le compte, les buts, le nombre de lancers et la fiche au bâton complète de chaque joueur — en direct.</p>
                     <div class="features">
                         <span class="feature-tag">Tableau du losange</span>
-                        <span class="feature-tag">Animation</span>
                         <span class="feature-tag">Nombre de lancers</span>
                         <span class="feature-tag">Stats en direct</span>
                         <span class="feature-tag">Effectif</span>
-                        <span class="feature-tag">Vidéo</span>
                     </div>
                     <a href="#freeCard" class="product-btn btn-baseball" data-claim="baseball" rel="nofollow" aria-label="Obtenez-le gratuitement: Baseball Notepad">Obtenez-le gratuitement →</a>
                     <a href="https://baseball-notepad-demo.vercel.app" target="_blank" rel="noopener" class="product-demo-link" aria-label="ou explorez la démo d'abord: Baseball Notepad">ou explorez la démo d'abord</a>
@@ -1645,11 +1643,9 @@ vertical-align: middle;
                     <p>Placez les pierres sur une piste à l’échelle, tracez les effets et les sorties qui comptent pour la manche, et tenez le pointage par manche, la dernière pierre et le temps de réflexion — plus le pourcentage de lancers de chaque joueur.</p>
                     <div class="features">
                         <span class="feature-tag">Tableau de piste</span>
-                        <span class="feature-tag">Animation</span>
                         <span class="feature-tag">Pointage par manche</span>
                         <span class="feature-tag">Dernière pierre</span>
                         <span class="feature-tag">% de lancers</span>
-                        <span class="feature-tag">Vidéo</span>
                     </div>
                     <a href="#freeCard" class="product-btn btn-curling" data-claim="curling" rel="nofollow" aria-label="Obtenez-le gratuitement: Curling Notepad">Obtenez-le gratuitement →</a>
                     <a href="https://curling-notepad-demo.vercel.app" target="_blank" rel="noopener" class="product-demo-link" aria-label="ou explorez la démo d'abord: Curling Notepad">ou explorez la démo d'abord</a>
@@ -2413,7 +2409,7 @@ vertical-align: middle;
     <script>
         /* Free launch offer: countdown, live spots, registration (/api/register). */
         (function () {
-            var ENDS_AT = Date.parse('2027-01-01T04:59:59Z'); // Dec 31, 2026 11:59:59 pm ET
+            var ENDS_AT = Date.parse('2027-04-01T03:59:59Z'); // Mar 31, 2027 11:59:59 pm ET
             var CAP = 1000;
             var SHOW_COUNT_AT = 10; // keep the live count hidden until this many coaches have claimed a spot
             var APPS = {
@@ -2499,7 +2495,7 @@ vertical-align: middle;
                     ['cdD', 'cdH', 'cdM', 'cdS'].forEach(function (id) { $(id).textContent = '00'; });
                     clearInterval(timer);
                     if (!$('freeDone').hidden) return;
-                    closeOffer('Cette offre est terminée', 'L’offre de lancement gratuite a pris fin le 31 décembre 2026. Vous pouvez quand même essayer n’importe quel Notepad dans la démo gratuite, ou vous procurer l’app complète ci-dessous.');
+                    closeOffer('Cette offre est terminée', 'L’offre de lancement gratuite a pris fin le 31 mars 2027. Vous pouvez quand même essayer n’importe quel Notepad dans la démo gratuite, ou vous procurer l’app complète ci-dessous.');
                     return;
                 }
                 var s = Math.floor(ms / 1000);
@@ -2560,7 +2556,7 @@ vertical-align: middle;
             }
             $('freeShare').addEventListener('click', function () {
                 var btn = this, url = shareLink(), app = APPS[shareSport];
-                var text = 'J’utilise {app} au banc. C’est gratuit pour les 1 000 premiers entraîneurs jusqu’au 31 décembre, sans carte. Obtenez le vôtre :'.replace('{app}', app ? app.name : 'Notepad');
+                var text = 'J’utilise {app} au banc. C’est gratuit pour les 1 000 premiers entraîneurs jusqu’au 31 mars, sans carte. Obtenez le vôtre :'.replace('{app}', app ? app.name : 'Notepad');
                 if (navigator.share) {
                     navigator.share({ title: app ? app.name : 'Notepad', text: text, url: url }).catch(function () {});
                     return;
