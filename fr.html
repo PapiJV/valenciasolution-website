@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notepads sportifs pour joueurs, parents, partisans et entraîneurs | ValenciaSolution</title>
-    <meta name="description" content="Basketball Notepad est gratuit pour tous : règles, jeux, dessin et pointage. Apps d’entraînement pour 10 sports, 49,99 $ CA une seule fois. Sans abonnement.">
+    <meta name="description" content="Basketball, volleyball, hockey et baseball gratuits pour tous : règles, jeux, dessin et pointage. Apps d’entraînement pour 10 sports, 49,99 $ CA une seule fois. Sans abonnement.">
     <link rel="canonical" href="https://www.valenciasolution.net/fr">
     <link rel="alternate" hreflang="en" href="https://www.valenciasolution.net/">
     <link rel="alternate" hreflang="es" href="https://www.valenciasolution.net/es">
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="fr_CA">
     <meta property="og:site_name" content="ValenciaSolution">
     <meta property="og:title" content="Apprenez. Jouez. Coachez. — ValenciaSolution">
-    <meta property="og:description" content="Basketball Notepad est gratuit pour tous : règles, jeux, dessin et pointage. Apps d’entraînement pour 10 sports, 49,99 $ CA une seule fois. Sans abonnement.">
+    <meta property="og:description" content="Basketball, volleyball, hockey et baseball gratuits pour tous : règles, jeux, dessin et pointage. Apps d’entraînement pour 10 sports, 49,99 $ CA une seule fois. Sans abonnement.">
     <meta property="og:url" content="https://www.valenciasolution.net/fr">
     <meta property="og:image" content="https://www.valenciasolution.net/images/og-scanner-fr.png">
     <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
     <meta name="twitter:image:alt" content="Pointez la caméra et le Notepad lit le numéro de chandail du joueur et affiche ses statistiques.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Apprenez. Jouez. Coachez. — ValenciaSolution">
-    <meta name="twitter:description" content="Basketball Notepad est gratuit pour tous : règles, jeux, dessin et pointage. Apps d’entraînement pour 10 sports, 49,99 $ CA une seule fois. Sans abonnement.">
+    <meta name="twitter:description" content="Basketball, volleyball, hockey et baseball gratuits pour tous : règles, jeux, dessin et pointage. Apps d’entraînement pour 10 sports, 49,99 $ CA une seule fois. Sans abonnement.">
     <meta name="twitter:image" content="https://www.valenciasolution.net/images/og-scanner-fr.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1101,6 +1101,8 @@ vertical-align: middle;
 .every-who strong { display: block; }
 .every-who li { color: var(--text-muted); }
 .every-who strong { color: var(--text); }
+.every-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 460px; }
+.every-apps .btn { text-align: center; padding-left: 12px; padding-right: 12px; }
 .every-note { color: var(--text-muted); font-size: 0.88rem; margin-top: 16px; }
 .every-video { width: 100%; max-width: 320px; margin: 0 auto; }
 .every-video video { width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; border: 1px solid var(--border); background: #000; display: block; }
@@ -1235,13 +1237,13 @@ vertical-align: middle;
         <div class="hero-content">
             <a class="hero-offer" href="#free">🎁 Entraîneurs : l’app complète gratuite pour les 1000 premiers →</a><br>
             <h1><span class="hero-badge">Des Notepads pour 10 sports</span><br>Apprenez. Jouez.<br><span>Coachez.</span></h1>
-<p>Basketball Notepad est maintenant gratuit pour les joueurs, les parents, les partisans et les entraîneurs. Apprenez les règles, étudiez de vrais jeux, dessinez les vôtres et comptez les points. <strong>Sans compte. Sans carte.</strong></p>
+<p>Les Notepads de basketball, volleyball, hockey et baseball sont maintenant gratuits pour les joueurs, les parents, les partisans et les entraîneurs. Apprenez les règles, étudiez des jeux de départ, dessinez les vôtres et comptez les points. <strong>Sans compte. Sans carte.</strong></p>
             <div class="hero-buttons">
-                <a href="https://basketball-notepad.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener">Ouvrir Basketball gratuitement →</a>
+                <a href="#everyone" class="btn btn-primary">Ouvrir un Notepad gratuit →</a>
 <a href="#free" class="btn btn-secondary">Je coache une équipe</a>
             </div>
-            <a href="#everyone" class="hero-demo-link"><span class="play-dot" aria-hidden="true">▶</span> ou voyez comment ça marche en 30 secondes</a>
-            <p class="hero-note">Le basketball est le premier Notepad gratuit. Les apps d’entraînement sont prêtes pour les 10 sports.</p>
+            <a href="#freeDemo" class="hero-demo-link"><span class="play-dot" aria-hidden="true">▶</span> ou voyez comment ça marche en 30 secondes</a>
+            <p class="hero-note">Quatre sports ont une version gratuite aujourd’hui. Les apps d’entraînement sont prêtes pour les 10.</p>
             <figure class="hero-proof" id="heroProof" hidden></figure>
         </div>
         <div class="scroll-indicator">
@@ -1250,21 +1252,26 @@ vertical-align: middle;
             </svg>
         </div>
     </section>
-    <!-- Free for everyone (Basketball only until the other apps ship a free side) -->
+    <!-- Free for everyone: list a sport here only once its app has a free version -->
 <section class="every" id="everyone">
 <div>
 <div class="section-label">Gratuit pour tous</div>
 <h2>Pas besoin de coacher pour aimer le jeu.</h2>
-<p class="every-lead">Basketball Notepad a un côté gratuit que tout le monde peut utiliser. Ouvrez-le dans votre navigateur et dites-lui qui vous êtes. L’app est en anglais.</p>
+<p class="every-lead">Quatre Notepads ont une version gratuite que tout le monde peut utiliser. Choisissez votre sport, ouvrez-le dans votre navigateur et dites-lui qui vous êtes. Les apps sont en anglais.</p>
 <ul class="every-who">
-<li><strong>Joueurs</strong>Étudiez 10 jeux prêts à l’emploi, puis dessinez jusqu’à 3 jeux à vous.</li>
+<li><strong>Joueurs</strong>Étudiez des jeux prêts à l’emploi, puis dessinez jusqu’à 3 jeux à vous.</li>
 <li><strong>Parents</strong>Apprenez les règles, les positions et les mots que l’entraîneur crie sans arrêt.</li>
 <li><strong>Partisans</strong>Comptez les points depuis les gradins et dessinez le jeu que vous venez de voir.</li>
-<li><strong>Entraîneurs</strong>Commencez gratuitement avec les échauffements, les exercices et le cahier de jeux. Ajoutez Coach Pro quand il vous faut toute la trousse.</li>
+<li><strong>Entraîneurs</strong>Commencez gratuitement avec les exercices et le cahier de jeux. Ajoutez Coach Pro quand il vous faut toute la trousse.</li>
 </ul>
-<a class="btn btn-primary" href="https://basketball-notepad.vercel.app/" target="_blank" rel="noopener">Ouvrir Basketball gratuitement →</a>
+<div class="every-apps" role="group" aria-label="Notepads gratuits">
+<a class="btn btn-secondary" href="https://basketball-notepad.vercel.app/" target="_blank" rel="noopener">🏀 Basketball</a>
+<a class="btn btn-secondary" href="https://volleyball-notepad.vercel.app/" target="_blank" rel="noopener">🏐 Volleyball</a>
+<a class="btn btn-secondary" href="https://hockey-notepad.vercel.app/" target="_blank" rel="noopener">🏒 Hockey</a>
+<a class="btn btn-secondary" href="https://baseball-notepad.vercel.app/" target="_blank" rel="noopener">⚾ Baseball</a>
 </div>
-<figure class="every-video">
+</div>
+<figure class="every-video" id="freeDemo">
 <video controls muted playsinline preload="none" poster="media/basketball-for-everyone-fr.jpg" aria-label="Démo : un parent apprend les règles, regarde des jeux, en dessine un et compte les points dans Basketball Notepad">
 <source src="media/basketball-for-everyone-fr.mp4" type="video/mp4">
 </video>
@@ -1604,6 +1611,7 @@ vertical-align: middle;
                         <span class="feature-tag">Analyses</span>
                     </div>
                     <a href="#freeCard" class="product-btn btn-volleyball" data-claim="volleyball" rel="nofollow" aria-label="Obtenez-le gratuitement: Volleyball Notepad">Obtenez-le gratuitement →</a>
+                    <a href="https://volleyball-notepad.vercel.app/" target="_blank" rel="noopener" class="product-demo-link">Pas entraîneur ? Ouvrez la version gratuite</a>
                     <a href="https://volleyball-notepad-demo.vercel.app" target="_blank" rel="noopener" class="product-demo-link" aria-label="ou explorez la démo d'abord: Volleyball Notepad">ou explorez la démo d'abord</a>
                     
                 </div>
@@ -1672,6 +1680,7 @@ vertical-align: middle;
                         <span class="feature-tag">Effectif</span>
                     </div>
                     <a href="#freeCard" class="product-btn btn-baseball" data-claim="baseball" rel="nofollow" aria-label="Obtenez-le gratuitement: Baseball Notepad">Obtenez-le gratuitement →</a>
+                    <a href="https://baseball-notepad.vercel.app/" target="_blank" rel="noopener" class="product-demo-link">Pas entraîneur ? Ouvrez la version gratuite</a>
                     <a href="https://baseball-notepad-demo.vercel.app" target="_blank" rel="noopener" class="product-demo-link" aria-label="ou explorez la démo d'abord: Baseball Notepad">ou explorez la démo d'abord</a>
                 </div>
             </div>
@@ -1716,6 +1725,7 @@ vertical-align: middle;
                         <span class="feature-tag">Clavardage d’équipe</span>
                     </div>
                     <a href="#freeCard" class="product-btn btn-hockey" data-claim="hockey" rel="nofollow" aria-label="Obtenez-le gratuitement: Hockey Notepad">Obtenez-le gratuitement →</a>
+                    <a href="https://hockey-notepad.vercel.app/" target="_blank" rel="noopener" class="product-demo-link">Pas entraîneur ? Ouvrez la version gratuite</a>
                     <a href="https://hockey-notepad-demo.vercel.app" target="_blank" rel="noopener" class="product-demo-link" aria-label="ou explorez la démo d'abord: Hockey Notepad">ou explorez la démo d'abord</a>
                 </div>
             </div>
@@ -1795,8 +1805,8 @@ vertical-align: middle;
             <h3>Gratuit pour apprendre. Un seul paiement pour coacher.</h3>
             <p class="own-lead">Un seul paiement remplace la planchette à pince, la feuille de statistiques papier et la facture mensuelle d’app de coaching. <a href="/no-subscription-coaching-app">Voyez comment le paiement unique se compare →</a></p>
 <div class="plans">
-<div class="plan"><h4>Tout le monde</h4><div class="plan-price">0 $ CA</div><p>Règles, positions, exercices, 10 jeux de départ, 3 jeux et 3 croquis à vous, et un tableau de pointage. Sans compte. Basketball seulement pour l’instant.</p><a href="https://basketball-notepad.vercel.app/" target="_blank" rel="noopener">Ouvrir Basketball gratuitement →</a></div>
-<div class="plan"><h4>Coach Pro</h4><div class="plan-price">49,99 $ CA, une fois</div><p>Jeux animés, jeux illimités, plans de pratique, statistiques en direct et vidéo. En basketball, essayez-le gratuitement pendant 3 mois, sans carte. L’essai commence dans l’app.</p><a href="#ownList">Choisissez votre sport ↓</a></div>
+<div class="plan"><h4>Tout le monde</h4><div class="plan-price">0 $ CA</div><p>Règles, positions, exercices, jeux de départ, 3 jeux à vous et un tableau de pointage. Sans compte. Basketball, volleyball, hockey et baseball pour l’instant.</p><a href="#everyone">Ouvrir un Notepad gratuit →</a></div>
+<div class="plan"><h4>Coach Pro</h4><div class="plan-price">49,99 $ CA, une fois</div><p>Jeux illimités, plans de pratique et statistiques en direct. Dans la plupart des sports, vous pouvez aussi animer vos propres jeux et filmer. En basketball, volleyball, hockey et baseball, essayez-le gratuitement pendant 3 mois, sans carte. L’essai commence dans l’app.</p><a href="#ownList">Choisissez votre sport ↓</a></div>
 <div class="plan" data-offer><h4>Les 1000 premiers entraîneurs</h4><div class="plan-price">Gratuit, à vous pour toujours</div><p>L’app Coach Pro complète dans un sport, au choix parmi les 10. Prend fin le 31 mars 2027 ou à 1000 inscriptions.</p><a href="#free">Réservez votre place →</a></div>
 </div>
             <div class="own-head" aria-hidden="true"><span>Sport</span><span>Un entraîneur</span><span>Tout le club</span></div>
