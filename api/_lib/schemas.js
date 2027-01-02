@@ -2,7 +2,7 @@
 // maxlength attributes in index.html / fr.html / es.html.
 
 import { z } from "zod";
-import { APPS } from "./apps.js";
+import { APPS, TRIAL_APPS } from "./apps.js";
 
 const CTRL = /[\u0000-\u001f\u007f]/g;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -57,6 +57,16 @@ export const RegisterSchema = z.object({
   marketingOptIn: z.boolean().default(false),
   source: tag(40).transform((s) => s.toLowerCase().replace(/[^a-z0-9._-]/g, "")),
   referrer: tag(100).transform((s) => s.toLowerCase()),
+});
+
+export const TrialSchema = z.object({
+  sport: sport.refine((s) => TRIAL_APPS.includes(s), "no trial for this sport"),
+  name: text(80).pipe(z.string().min(1)),
+  email,
+  role: z.enum(["player", "parent", "fan", "coach", ""]).default(""),
+  adult: z.literal(true),
+  marketingOptIn: z.boolean().default(false),
+  device: z.string().regex(/^[a-f0-9]{32}$/),
 });
 
 export const ActivateSchema = z.object({

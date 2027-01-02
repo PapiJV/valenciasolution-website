@@ -15,6 +15,10 @@ export const APPS = {
   rugby: { name: "Rugby Notepad", url: "https://rugby-notepad.vercel.app/" },
 };
 
+// Apps whose licence gate has a free side and understands expiring (v2)
+// licences. Add a sport here only after its app ships the new licenseGate.js.
+export const TRIAL_APPS = ["basketball", "volleyball", "hockey", "baseball"];
+
 // Live Stripe Payment Links -> app. Tier comes from the price actually paid.
 export const PAYMENT_LINKS = {
   plink_1U7ba32acRxanCPyPHUNESmJ: "basketball",
