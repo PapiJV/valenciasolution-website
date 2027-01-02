@@ -9,7 +9,15 @@
 import crypto from "node:crypto";
 
 const PREFIX = "VS1";
-const TIERS = new Set(["individual", "club", "free", "comp"]);
+const TIERS = new Set(["individual", "club", "free", "comp", "trial"]);
+
+// Coach Pro trial length, in calendar months.
+export const TRIAL_MONTHS = 3;
+export function addMonths(date, n) {
+  const d = new Date(date);
+  d.setUTCMonth(d.getUTCMonth() + n);
+  return d;
+}
 
 function privateKey() {
   const pem = String(process.env.LICENSE_PRIVATE_KEY || "").replace(/\\n/g, "\n").trim();
@@ -19,15 +27,20 @@ function privateKey() {
 
 const b64u = (buf) => Buffer.from(buf).toString("base64url");
 
-export function signLicense({ app, tier, ref }) {
+// Trials are v2 and carry "exp" (unix seconds). The version matters: apps with
+// the older gate ignore "exp" and only accept v1, so a v1 trial would unlock
+// them for good. They reject v2 outright.
+export function signLicense({ app, tier, ref, exp }) {
   if (!app || !TIERS.has(tier)) throw new Error("BAD_LICENSE_INPUT");
+  if ((tier === "trial") !== Number.isSafeInteger(exp)) throw new Error("BAD_LICENSE_INPUT");
   const payload = {
-    v: 1,
+    v: tier === "trial" ? 2 : 1,
     app,
     tier,
     lid: crypto.randomBytes(9).toString("base64url"),
     ref: String(ref || "").slice(0, 80),
     iat: Math.floor(Date.now() / 1000),
+    ...(tier === "trial" ? { exp } : {}),
   };
   const body = `${PREFIX}.${b64u(JSON.stringify(payload))}`;
   const sig = crypto.sign("sha256", Buffer.from(body), { key: privateKey(), dsaEncoding: "ieee-p1363" });
@@ -47,7 +60,8 @@ export function verifyLicenseToken(token) {
     );
     if (!ok) return null;
     const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
-    return payload && payload.v === 1 && payload.lid ? payload : null;
+    if (!payload || !payload.lid) return null;
+    return payload.v === 1 || (payload.v === 2 && Number.isSafeInteger(payload.exp)) ? payload : null;
   } catch {
     return null;
   }
@@ -58,7 +72,7 @@ export function verifyLicenseToken(token) {
 //   site:lic:dev:<lid>       HASH deviceId -> ISO last seen
 //   site:lic:revoked         SET  lid
 //   site:lic:enforce         STRING "on" when device limits are enforced
-export const DEVICE_LIMITS = { individual: 4, club: 30, free: 2, comp: 30 };
+export const DEVICE_LIMITS = { individual: 4, club: 30, free: 2, comp: 30, trial: 2 };
 
 export function metaCommand(payload, who) {
   return [

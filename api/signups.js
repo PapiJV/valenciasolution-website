@@ -2,6 +2,7 @@
 //   GET /api/signups               -> HTML table
 //   GET /api/signups?format=csv    -> CSV download
 //   GET /api/signups?format=json   -> JSON
+//   Add list=trials to any of these for Coach Pro trials (from /api/trial).
 // Gated by REVIEWS_ADMIN_KEY (same key as /api/reviews). Fails closed.
 // Sign in at /api/admin, or send "Authorization: Bearer <key>" from scripts.
 
@@ -51,9 +52,10 @@ export default async function handler(req, res) {
     return;
   }
 
+  const trials = String(req.query.list || "") === "trials";
   let rows;
   try {
-    rows = (await redis(["LRANGE", "site:signups", "0", "-1"])) || [];
+    rows = (await redis(["LRANGE", trials ? "site:trials" : "site:signups", "0", "-1"])) || [];
   } catch (e) {
     if (e.message === "NOT_CONFIGURED") {
       res.status(501).json({ error: "Upstash store isn't connected to this project yet." });
@@ -74,13 +76,15 @@ export default async function handler(req, res) {
     return;
   }
 
-  const cols = ["at", "spotNumber", "sport", "name", "email", "role", "club", "city", "marketingOptIn", "source", "referrer"];
+  const cols = trials
+    ? ["at", "sport", "name", "email", "role", "marketingOptIn", "expiresAt"]
+    : ["at", "spotNumber", "sport", "name", "email", "role", "club", "city", "marketingOptIn", "source", "referrer"];
   if (format === "csv") {
     const csv = [cols.join(",")]
       .concat(list.map((r) => cols.map((c) => csvCell(r[c])).join(",")))
       .join("\r\n");
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
-    res.setHeader("Content-Disposition", 'attachment; filename="free-notepad-signups.csv"');
+    res.setHeader("Content-Disposition", `attachment; filename="${trials ? "coach-pro-trials" : "free-notepad-signups"}.csv"`);
     res.status(200).send("﻿" + csv);
     return;
   }
@@ -91,7 +95,7 @@ export default async function handler(req, res) {
   const bySource = list.reduce((m, r) => ((m[sourceOf(r)] = (m[sourceOf(r)] || 0) + 1), m), {});
   const trs = list.map((r) => `<tr>
     <td>${esc((r.at || "").slice(0, 16).replace("T", " "))}</td>
-    <td>#${esc(r.spotNumber)}</td>
+    <td>${trials ? esc((r.expiresAt || "").slice(0, 10)) : `#${esc(r.spotNumber)}`}</td>
     <td>${esc(r.sport)}</td>
     <td><b>${esc(r.name)}</b>${r.role ? `<br><span class="muted">${esc(r.role)}</span>` : ""}</td>
     <td>${esc(r.club)}${r.city ? `<br><span class="muted">${esc(r.city)}</span>` : ""}</td>
@@ -103,7 +107,7 @@ export default async function handler(req, res) {
   adminHtml(res);
   res.setHeader("Referrer-Policy", "same-origin");
   res.status(200).send(`<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">
-<title>Free offer sign-ups (${list.length})</title>
+<title>${trials ? "Coach Pro trials" : "Free offer sign-ups"} (${list.length})</title>
 <style>
   body{font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:24px;color:#1a1a2e;background:#f7f7fb}
   h1{font-size:18px;margin:0 0 4px} .muted{color:#777;font-size:12px}
@@ -115,7 +119,8 @@ export default async function handler(req, res) {
   th{background:#f0f0f6;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
   a.btn{display:inline-block;background:#ff6b35;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}
 </style>
-<h1>Free Notepad sign-ups — ${list.length} / 100</h1>
+<h1>${trials ? `Coach Pro trials: ${list.length}` : `Free Notepad sign-ups: ${list.length} / 1,000`}</h1>
+<p><a href="/api/signups${trials ? "" : "?list=trials"}">${trials ? "See free-offer sign-ups" : "See Coach Pro trials"}</a></p>
 <div class="muted">Newest first. Only email people marked "Yes" with marketing (CASL).</div>
 <div class="stats">
   ${["basketball", "volleyball", "football", "lacrosse"].map((s) => `<div class="stat"><b>${bySport[s] || 0}</b>${s}</div>`).join("")}
@@ -125,10 +130,10 @@ export default async function handler(req, res) {
 <div class="stats">
   ${Object.entries(bySource).sort((a, b) => b[1] - a[1]).map(([s, n]) => `<div class="stat"><b>${n}</b>${esc(s)}</div>`).join("")}
 </div>
-<p><a class="btn" href="/api/signups?format=csv">Download CSV</a></p>
+<p><a class="btn" href="/api/signups?${trials ? "list=trials&amp;" : ""}format=csv">Download CSV</a></p>
 <form method="post" action="/api/admin"><input type="hidden" name="logout" value="1"><input type="hidden" name="next" value="/api/signups"><button>Sign out</button></form>
 ${list.length ? `<table>
-  <tr><th>When</th><th>Spot</th><th>Sport</th><th>Coach</th><th>Club</th><th>Email</th><th>Email opt-in</th><th>Source</th></tr>
+  <tr><th>When</th><th>${trials ? "Trial ends" : "Spot"}</th><th>Sport</th><th>Name</th><th>Club</th><th>Email</th><th>Email opt-in</th><th>Source</th></tr>
   ${trs}
 </table>` : "<p>No sign-ups yet.</p>"}`);
 }
