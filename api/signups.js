@@ -6,6 +6,7 @@
 // Gated by REVIEWS_ADMIN_KEY (same key as /api/reviews). Fails closed.
 // Sign in at /api/admin, or send "Authorization: Bearer <key>" from scripts.
 
+import { APPS, FREE_OFFER_CAP } from "./_lib/apps.js";
 import { adminHtml, esc, isAdmin } from "./_lib/security.js";
 
 function creds() {
@@ -119,11 +120,11 @@ export default async function handler(req, res) {
   th{background:#f0f0f6;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
   a.btn{display:inline-block;background:#ff6b35;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}
 </style>
-<h1>${trials ? `Coach Pro trials: ${list.length}` : `Free Notepad sign-ups: ${list.length} / 1,000`}</h1>
+<h1>${trials ? `Coach Pro trials: ${list.length}` : `Free Notepad sign-ups: ${list.length} / ${FREE_OFFER_CAP.toLocaleString("en-US")}`}</h1>
 <p><a href="/api/signups${trials ? "" : "?list=trials"}">${trials ? "See free-offer sign-ups" : "See Coach Pro trials"}</a></p>
 <div class="muted">Newest first. Only email people marked "Yes" with marketing (CASL).</div>
 <div class="stats">
-  ${["basketball", "volleyball", "football", "lacrosse"].map((s) => `<div class="stat"><b>${bySport[s] || 0}</b>${s}</div>`).join("")}
+  ${Object.keys(APPS).map((s) => `<div class="stat"><b>${bySport[s] || 0}</b>${esc(s)}</div>`).join("")}
   <div class="stat"><b>${optIns}</b>email opt-ins</div>
 </div>
 <div class="muted">Where they came from</div>
