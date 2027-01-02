@@ -2,7 +2,7 @@
 //
 //   POST /api/activate  { token, device }
 //     200 { ok: true, devices, limit }
-//     403 { ok: false, reason: "revoked" | "limit", devices?, limit? }
+//     403 { ok: false, reason: "revoked" | "limit" | "expired", devices?, limit? }
 //     400 bad input; 5xx -> app treats as offline and stays open.
 //
 // Counting is always on; blocking at the device limit only when the admin
@@ -44,6 +44,11 @@ export default async function handler(req, res) {
   const device = p.ok ? p.data.device : "";
   if (!payload) {
     res.status(400).json({ ok: false, reason: "invalid" });
+    return;
+  }
+
+  if (payload.exp && payload.exp * 1000 <= Date.now()) {
+    res.status(403).json({ ok: false, reason: "expired" });
     return;
   }
 

@@ -645,7 +645,7 @@ describe("23. sign-ups admin page", () => {
     const cookie = await session();
     const page = await call(signups, { headers: { cookie } });
     assert.equal(page.statusCode, 200);
-    assert.match(page.body, /— 0 \/ 1000<\/h1>/);
+    assert.match(page.body, /Free Notepad sign-ups: 0 \/ 1,000<\/h1>/);
     assert.equal(Object.keys(APPS).length, 10);
     for (const s of Object.keys(APPS)) assert.ok(page.body.includes(`</b>${s}</div>`), s);
   });
